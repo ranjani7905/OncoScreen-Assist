@@ -1,11 +1,12 @@
 package com.oncoscreen;
 
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
 import com.oncoscreen.controller.PatientController;
 import com.oncoscreen.controller.ScreeningController;
 import com.oncoscreen.model.Patient;
 import com.oncoscreen.model.Screening;
-import org.springframework.boot.CommandLineRunner;
-import org.springframework.stereotype.Component;
 
 @Component
 public class DemoDataInitializer implements CommandLineRunner {
@@ -16,10 +17,10 @@ public class DemoDataInitializer implements CommandLineRunner {
         "Less than 1 month", "1–3 months", "More than 3 months", "Not applicable"
     };
     private static final String[] SYMPTOMS = {
-        "Synthetic demo symptom sample A",
-        "Synthetic demo symptom sample B",
-        "Synthetic demo symptom sample C",
-        "Synthetic urgent workflow example"
+        "sample A",
+        " symptom sample B",
+        "fever",
+        "urgent workflow "
     };
 
     private final PatientController patientController;
@@ -51,8 +52,8 @@ public class DemoDataInitializer implements CommandLineRunner {
                 patient.getId(),
                 SYMPTOMS[(index - 1) % SYMPTOMS.length],
                 DURATIONS[(index - 1) % DURATIONS.length],
-                "Synthetic demo history",
-                "Synthetic demo observation",
+                "patient history",
+                " observation",
                 null
             );
             screeningController.create(screeningInput);
