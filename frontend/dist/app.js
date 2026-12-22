@@ -1,5 +1,5 @@
 "use strict";
-const API = "http://localhost:8080/api";
+const API = "/api";
 let patients = [];
 let screenings = [];
 const $ = (id) => document.getElementById(id);
@@ -136,3 +136,4 @@ function renderReport(id) {
 }
 $("printBtn").addEventListener("click", () => window.print());
 document.addEventListener("DOMContentLoaded", () => go("dashboard"));
+//# sourceMappingURL=app.js.map

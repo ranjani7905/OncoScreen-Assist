@@ -1,0 +1,23 @@
+# Java build output
+backend/target
+*/target/*
+
+
+# Node dependencies and frontend build output
+**/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local VS Code files (keep shared debug configurations)
+.vscode/*
+.vscode/launch.json
+.vscode/tasks.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

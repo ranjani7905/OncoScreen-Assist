@@ -2,7 +2,7 @@ type Priority = "Routine" | "Review Soon" | "Urgent Review";
 interface Patient { id:string; name:string; age:number; sex:string; contact:string; createdAt:string; consent:boolean; }
 interface Screening { id:string; patientId:string; symptoms:string; duration:string; history:string; observations:string; priority:Priority; status:string; submittedAt:string; }
 
-const API = "http://localhost:8080/api";
+const API = "/api";
 let patients: Patient[] = [];
 let screenings: Screening[] = [];
 const $ = <T extends HTMLElement>(id:string) => document.getElementById(id) as T;
