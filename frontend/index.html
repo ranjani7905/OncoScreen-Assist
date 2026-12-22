@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OncoScreen Assist</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="dist/app.js"></script>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">OS</div>
+      <p class="eyebrow">MEDICAL SCREENING PORTAL</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage screening records</p>
+      <label>Username<input id="username" required placeholder="Enter username"></label>
+      <label>Password<input id="password" type="password" required placeholder="Enter password"></label>
+      <button class="primary full" type="submit">Login</button>
+      <small>Demo only: any username and password will work.</small>
+    </form>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">OS</span><span>OncoScreen<br><b>Assist</b></span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <button class="nav-link active" data-page="dashboard">▦ &nbsp; Dashboard</button>
+      <button class="nav-link" data-page="register">＋ &nbsp; Patient Registration</button>
+      <button class="nav-link" data-page="screening">▤ &nbsp; Screening Form</button>
+      <button class="nav-link" data-page="reports">▧ &nbsp; Summary Reports</button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Demo environment<br><button id="logoutBtn" class="logout">Log out</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">PATIENT SCREENING WORKSPACE</p><h2 id="pageTitle">Dashboard</h2></div><div class="user-chip">● &nbsp; Screening Staff</div></header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><p class="eyebrow light">OVERVIEW</p><h1>Patient Screening Dashboard</h1><p>Manage demo patient records and review workflow.</p></div><button class="white-btn" data-go="register">＋ Add Patient</button></div>
+        <div class="stats">
+          <article class="stat-card"><span>Total patients</span><strong id="totalCount">0</strong><small>Registered demo records</small></article>
+          <article class="stat-card"><span>Routine</span><strong id="routineCount">0</strong><small>Standard workflow</small></article>
+          <article class="stat-card"><span>Review soon</span><strong id="soonCount">0</strong><small>Needs staff review</small></article>
+          <article class="stat-card"><span>Urgent review</span><strong id="urgentCount">0</strong><small>Prompt clinician review</small></article>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><h3>Patient records</h3><p class="muted">Fictional sample records only</p></div><input id="searchInput" class="search" placeholder="Search by patient name..."></div>
+          <div class="table-wrap"><table><thead><tr><th>Case ID</th><th>Patient</th><th>Age</th><th>Submitted</th><th>Priority</th><th>Status</th></tr></thead><tbody id="patientRows"></tbody></table></div>
+          <p id="emptyState" class="empty hidden">No records found. Add a demo patient to begin.</p>
+        </div>
+      </section>
+
+      <section id="registerPage" class="page hidden">
+        <div class="panel form-panel"><h3>Patient Registration</h3><p class="muted">Use fictional details for this educational demo.</p>
+          <form id="patientForm" class="form-grid">
+            <label>Patient name<input id="patientName" required maxlength="60" placeholder="e.g. Demo Patient"></label>
+            <label>Age<input id="age" type="number" min="1" max="120" required placeholder="Age"></label>
+            <label>Sex<select id="sex" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>
+            <label>Contact (optional)<input id="contact" maxlength="20" placeholder="Demo contact only"></label>
+            <label class="check-label"><input id="consent" type="checkbox" required> Demo consent confirmed</label>
+            <div class="form-actions"><button class="primary" type="submit">Save patient</button><button class="secondary" type="reset">Clear</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="screeningPage" class="page hidden">
+        <div class="panel form-panel"><h3>Patient Screening Form</h3><p class="muted">Select a registered demo patient and enter screening observations.</p>
+          <form id="screeningForm" class="form-grid">
+            <label class="wide">Patient<select id="patientSelect" required><option value="">Select patient</option></select></label>
+            <label>Symptom duration<select id="duration" required><option value="">Select duration</option><option>Less than 1 month</option><option>1–3 months</option><option>More than 3 months</option><option>Not applicable</option></select></label>
+            <label>Symptoms<textarea id="symptoms" required maxlength="500" placeholder="Enter reported symptoms"></textarea></label>
+            <label>Relevant history<textarea id="history" maxlength="500" placeholder="Enter relevant history or 'None reported'"></textarea></label>
+            <label>Observations<textarea id="observations" maxlength="500" placeholder="Screening staff observations"></textarea></label>
+            <div class="form-actions wide"><button class="primary" type="submit">Submit screening</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="panel"><div class="panel-head"><div><h3>Screening Summary</h3><p class="muted">Select a case to view and print its summary.</p></div><select id="reportSelect" class="search"><option value="">Select case</option></select></div><div id="reportContent" class="report-content"><p class="empty">No case selected.</p></div><button id="printBtn" class="primary hidden">Print summary</button></div>
+      </section>
+      <footer>Educational workflow demo only. Not a diagnostic tool. Final medical decisions belong to an authorised clinician.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
