@@ -1,7 +1,8 @@
 # OncoScreen Assist (Educational Demo)
 
 A small full-stack patient screening workflow demo using HTML, CSS, TypeScript and Java Spring Boot.
-It uses in-memory sample data only. Do not enter real patient information.
+It uses in-memory sample data only and creates 100 fictional patient records with screening cases
+each time the backend starts. Do not enter real patient information.
 
 ## Run with Docker
 Requirements: Docker with the Compose plugin.
