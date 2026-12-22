@@ -1,0 +1,7 @@
+com\oncoscreen\controller\PatientController.class
+com\oncoscreen\config\CorsConfig.class
+com\oncoscreen\model\Screening.class
+com\oncoscreen\controller\ScreeningController.class
+com\oncoscreen\model\Patient.class
+com\oncoscreen\config\CorsConfig$1.class
+com\oncoscreen\OncoScreenApplication.class
