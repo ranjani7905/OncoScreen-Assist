@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "module": "none",
+    "module": "es2020",
     "strict": true,
     "outDir": "dist",
     "rootDir": "src",

@@ -24,7 +24,7 @@ async function loadData():Promise<void> {
   } catch {
     patients=JSON.parse(localStorage.getItem("demoPatients")||"[]") as Patient[];
     screenings=JSON.parse(localStorage.getItem("demoScreenings")||"[]") as Screening[];
-    showToast("Backend not connected. Using browser demo storage.");
+    showToast("Backend Using browser demo storage.");
   }
   renderDashboard();
 }
