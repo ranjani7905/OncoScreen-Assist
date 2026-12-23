@@ -1,7 +1,5 @@
 # Java build output
-backend/target
-*/target/*
-
+**/target/
 
 # Node dependencies and frontend build output
 **/node_modules/
@@ -14,9 +12,9 @@ npm-debug.log*
 !.env.example
 
 # Local VS Code files (keep shared debug configurations)
-.vscode/*
-.vscode/launch.json
-.vscode/tasks.json
+.vscode/
+!.vscode/launch.json
+!.vscode/tasks.json
 
 # Operating system files
 .DS_Store

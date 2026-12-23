@@ -18,9 +18,9 @@ public class DemoDataInitializer implements CommandLineRunner {
     };
     private static final String[] SYMPTOMS = {
         "sample A",
-        " symptom sample B",
+        "symptom sample B",
         "fever",
-        "urgent workflow "
+        "urgent workflow"
     };
 
     private final PatientController patientController;
@@ -53,7 +53,7 @@ public class DemoDataInitializer implements CommandLineRunner {
                 SYMPTOMS[(index - 1) % SYMPTOMS.length],
                 DURATIONS[(index - 1) % DURATIONS.length],
                 "patient history",
-                " observation",
+                "observation",
                 null
             );
             screeningController.create(screeningInput);

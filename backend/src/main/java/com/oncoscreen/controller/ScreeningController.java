@@ -13,7 +13,6 @@ import java.util.concurrent.atomic.AtomicLong;
 @RequestMapping("/api/screenings")
 public class ScreeningController {
     private final Map<String,Screening> screenings = new ConcurrentHashMap<>();
-    private final Map<String,Patient> patients = new ConcurrentHashMap<>();
     private final AtomicLong counter = new AtomicLong(2000);
 
     public ScreeningController(PatientController patientController) {
